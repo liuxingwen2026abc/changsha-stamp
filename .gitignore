@@ -1,0 +1,20 @@
+# 构建产物（可随时重建）
+dist/
+*.gz
+
+# 依赖与缓存（本项目零依赖，留着防以后误提交）
+node_modules/
+.cache/
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# 日志与临时文件
+*.log
+npm-debug.log*
+_tmp/

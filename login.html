@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · 星城暮朝集印</title>
+<meta name="description" content="登录星城暮朝集印，把十四枚章收进你自己的集章册。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/login.css">
+<script src="js/theme.js"></script>
+</head>
+<body data-page="login" class="login-body">
+
+<a class="skip" href="#main">跳到主要内容</a>
+
+<main class="login-wrap" id="main">
+
+  <!-- ============ 左：品牌插画区 ============ -->
+  <aside class="login-brand" aria-label="星城暮朝集印 · 品牌介绍">
+    <div class="lb-inner">
+      <a class="lb-logo" href="index.html">
+        <span class="brand-seal">集</span>
+        <span class="brand-txt"><b>星城暮朝集印</b><em>CHANGSHA STAMP TRAIL</em></span>
+      </a>
+
+      <p class="lb-eyebrow"><span></span>先登册，再动身</p>
+      <h1 class="lb-title">你的章，<br>得有个地方放。</h1>
+      <p class="lb-desc">十四枚章散在河东、河西与清晨。登录之后，盖到哪一枚、哪一晚盖的、还差哪一本，都记在你自己名下。</p>
+
+      <div class="lb-stamps">
+        <figure><img src="assets/stamps/wuyi.webp" alt="" loading="lazy"><figcaption>19:00 五一广场</figcaption></figure>
+        <figure><img src="assets/stamps/jiangge.webp" alt="" loading="lazy"><figcaption>22:00 杜甫江阁</figcaption></figure>
+        <figure><img src="assets/stamps/baisha.webp" alt="" loading="lazy"><figcaption>05:00 白沙古井</figcaption></figure>
+      </div>
+
+      <p class="lb-quote">「凌晨三点，长沙还醒着。」</p>
+    </div>
+    <div class="lb-grain"></div>
+  </aside>
+
+  <!-- ============ 右：表单区 ============ -->
+  <section class="login-panel" aria-labelledby="authTitle">
+
+    <div class="lp-bar">
+      <a class="lp-back" href="index.html" hidden><span aria-hidden="true">←</span> 返回首页</a>
+      <button class="lp-theme" id="lpTheme" type="button" aria-label="切换朝暮主题"><span id="lpThemeTxt">朝</span></button>
+    </div>
+
+    <!-- 未登录：登录 / 注册 -->
+    <div class="lp-card" id="lpCard">
+      <header class="lp-hd">
+        <p class="lp-eyebrow"><span></span>SIGN IN</p>
+        <h2 id="authTitle">回到你的集章册</h2>
+        <p class="lp-sub">新来的？切到「注册」，三十秒开一本。</p>
+      </header>
+
+      <div class="auth-tabs" role="tablist" aria-label="登录或注册">
+        <button class="auth-tab is-on" id="tabLogin" type="button" role="tab" aria-selected="true" aria-controls="authForm" data-mode="login">登录</button>
+        <button class="auth-tab" id="tabRegister" type="button" role="tab" aria-selected="false" aria-controls="authForm" data-mode="register">注册</button>
+        <span class="auth-ink" aria-hidden="true"></span>
+      </div>
+
+      <form id="authForm" novalidate>
+        <!-- 昵称（仅注册） -->
+        <div class="fld" id="fldName" hidden>
+          <input type="text" id="fName" name="name" placeholder=" " autocomplete="nickname" maxlength="12">
+          <label for="fName"><span class="lb-w">昵称</span><span class="lb-h">（2–12 个字）</span></label>
+          <span class="fld-tick" aria-hidden="true"></span>
+        </div>
+
+        <!-- 手机号 -->
+        <div class="fld" id="fldPhone">
+          <input type="tel" id="fPhone" name="phone" placeholder=" " inputmode="numeric" autocomplete="username" maxlength="11">
+          <label for="fPhone">手机号</label>
+          <span class="fld-tick" aria-hidden="true"></span>
+        </div>
+
+        <!-- 密码 -->
+        <div class="fld" id="fldPwd">
+          <input type="password" id="fPwd" name="password" placeholder=" " autocomplete="current-password" maxlength="20">
+          <label for="fPwd">密码</label>
+          <button class="fld-eye" id="pwdEye" type="button" aria-label="显示密码" aria-pressed="false">显</button>
+          <span class="fld-tick" aria-hidden="true"></span>
+          <p class="caps-hint" id="capsHint" hidden>是不是 <b>Caps Lock</b> 按错了？</p>
+        </div>
+
+        <!-- 密码强度（仅注册） -->
+        <div class="pwd-meter" id="pwdMeter" hidden>
+          <div class="pm-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="pm-txt"><span class="pm-face" id="pmFace">·</span><span id="pmText">还没有输入密码</span></p>
+        </div>
+
+        <!-- 确认密码（仅注册） -->
+        <div class="fld" id="fldPwd2" hidden>
+          <input type="password" id="fPwd2" name="password2" placeholder=" " autocomplete="new-password" maxlength="20">
+          <label for="fPwd2">再输一次密码</label>
+          <span class="fld-tick" aria-hidden="true"></span>
+        </div>
+
+        <div class="lp-row">
+          <label class="chk"><input type="checkbox" id="chkRemember" checked> 记住我</label>
+          <button class="link-btn" id="forgotBtn" type="button">忘记密码？</button>
+        </div>
+
+        <label class="chk chk-agree" id="agreeRow" hidden>
+          <input type="checkbox" id="chkAgree"> 我已阅读并同意《集章须知》与《隐私说明》
+        </label>
+
+        <p class="form-err" id="formErr" role="alert" aria-live="polite"></p>
+
+        <button class="auth-submit" id="authSubmit" type="submit">
+          <span class="as-txt">登录</span>
+          <span class="as-load" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="as-rocket" aria-hidden="true">↑</span>
+        </button>
+      </form>
+
+      <div class="third">
+        <p class="third-hd"><span>或使用第三方账号</span></p>
+        <div class="third-btns">
+          <button type="button" class="third-btn" data-third="wechat"><b aria-hidden="true">微</b>微信</button>
+          <button type="button" class="third-btn" data-third="google"><b aria-hidden="true">G</b>Google</button>
+          <button type="button" class="third-btn" data-third="github"><b aria-hidden="true">⌘</b>GitHub</button>
+        </div>
+      </div>
+
+      <p class="lp-demo">演示账号：<b>138 0000 0000</b>　密码：<b>cs2025</b>　（随便一个合法手机号也能注册进来）</p>
+    </div>
+
+    <!-- 已登录 -->
+    <div class="lp-card lp-card-user" id="lpUser" hidden>
+      <p class="lp-eyebrow"><span></span>SIGNED IN</p>
+      <div class="lu-head">
+        <span class="brand-seal lu-seal" aria-hidden="true">集</span>
+        <div>
+          <h2 id="luName">—</h2>
+          <p id="luPhone">—</p>
+        </div>
+      </div>
+      <dl class="lu-data">
+        <div><dt>已盖章</dt><dd id="luStamps">0</dd></div>
+        <div><dt>册页进度</dt><dd id="luBook">0 / 3</dd></div>
+        <div><dt>最近一次登录</dt><dd id="luTime">—</dd></div>
+      </dl>
+      <div class="lu-act">
+        <a class="btn btn-seal" href="passport.html">打开我的集章册 <span aria-hidden="true">→</span></a>
+        <button class="btn btn-ghost" id="logoutBtn" type="button">退出登录</button>
+      </div>
+      <p class="lp-demo">记录存在这台设备的浏览器里（localStorage），换设备不会自动同步。</p>
+    </div>
+
+    <p class="lp-foot">星城暮朝集印 · 长沙城市集章打卡网站 · 课程作品</p>
+  </section>
+</main>
+
+<!-- 登录失败三次后的插画 -->
+<div class="fail-scene" id="failScene" role="dialog" aria-modal="true" aria-labelledby="failTitle" hidden>
+  <div class="fs-box">
+    <div class="fs-dog" aria-hidden="true">
+      <span class="fs-ear"></span><span class="fs-ear r"></span>
+      <span class="fs-head"><i></i><i></i></span>
+      <span class="fs-body"></span>
+      <span class="fs-tail"></span>
+      <span class="fs-q">?</span>
+    </div>
+    <h3 id="failTitle">它替你试了三次，也没找到路</h3>
+    <p>密码连错三回。要不要用演示账号进去看看？<br><b>138 0000 0000 / cs2025</b></p>
+    <div class="fs-act">
+      <button class="btn btn-seal" id="fsDemo" type="button">用演示账号登录</button>
+      <button class="btn btn-ghost" id="fsClose" type="button">我再想想</button>
+    </div>
+  </div>
+</div>
+
+<!-- 登录成功的过场：一枚章落下来 -->
+<div class="stamp-veil" id="stampVeil" aria-hidden="true" hidden>
+  <div class="sv-seal">集</div>
+  <p>册子翻开了</p>
+</div>
+
+<div class="lp-toast" id="lpToast" role="status" aria-live="polite"></div>
+
+<script src="js/done.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

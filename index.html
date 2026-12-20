@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星城暮朝集印 · 长沙城市集章打卡网站</title>
+<meta name="description" content="星城暮朝集印：一枚章、一本册、一条必须过夜才能走完的长沙集章动线。夜章 22 点后开放，早章次日 7 点开放，跨江章过江才解锁。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/gate.js"></script>
+<script src="js/theme.js"></script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">跳到主要内容</a>
+
+<!-- 阅读进度条 -->
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- 自定义光标 -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <span class="c-ptr">
+      <svg class="c-arrow" viewBox="0 0 24 32" width="22" height="30" aria-hidden="true" focusable="false">
+        <path class="c-seep" d="M2.4 2.6C2.1 9.4 2.1 16.6 2.6 23.2L8.4 17.5 11.6 26.2C11.8 26.9 12.6 27.2 13.2 26.9L15.6 25.9C16.2 25.6 16.4 24.9 16.1 24.3L13.4 16.9 20.2 15.8C20.9 15.7 21.2 14.9 20.7 14.4Z"/>
+        <path class="c-ink" d="M2.4 2.6C2.1 9.4 2.1 16.6 2.6 23.2L8.4 17.5 11.6 26.2C11.8 26.9 12.6 27.2 13.2 26.9L15.6 25.9C16.2 25.6 16.4 24.9 16.1 24.3L13.4 16.9 20.2 15.8C20.9 15.7 21.2 14.9 20.7 14.4Z"/>
+      </svg>
+      <span class="c-label"></span>
+    </span>
+</div>
+
+<header class="hd">
+  <div class="hd-in">
+    <a class="brand" href="index.html" aria-label="星城暮朝集印 首页">
+      <span class="brand-seal" aria-hidden="true">集</span>
+      <span class="brand-txt">
+        <b>星城暮朝集印</b>
+        <em>CHANGSHA STAMP TRAIL</em>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="index.html" data-nav="home">首页</a>
+
+      <div class="nav-item">
+        <a class="nav-top" href="spots.html" data-nav="spots" aria-haspopup="true" aria-expanded="false">打卡点位<i class="caret" aria-hidden="true"></i></a>
+        <div class="nav-drop">
+          <a href="spots.html">全部点位<small>14 枚</small></a>
+          <a href="spots.html#hedong">河东 · 烟火册<small>7</small></a>
+          <a href="spots.html#hexi">河西 · 山水册<small>3</small></a>
+          <a href="spots.html#morning">晨光 · 早章册<small>4</small></a>
+          <a href="spots.html#night">只看夜章<small>2</small></a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a class="nav-top" href="routes.html" data-nav="routes" aria-haspopup="true" aria-expanded="false">集章动线<i class="caret" aria-hidden="true"></i></a>
+        <div class="nav-drop">
+          <a href="routes.html">三条动线<small>总览</small></a>
+          <a href="routes.html#rs-hedong">河东烟火册<small>4.5h</small></a>
+          <a href="routes.html#rs-hexi">河西山水册<small>5h</small></a>
+          <a href="routes.html#rs-morning">晨光册<small>2h</small></a>
+          <a href="routes.html#faq">规则问答<small>6 问</small></a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a class="nav-top" href="passport.html" data-nav="passport" aria-haspopup="true" aria-expanded="false">我的集章册<i class="caret" aria-hidden="true"></i></a>
+        <div class="nav-drop">
+          <a href="passport.html">整册进度<small>/ 30</small></a>
+          <a href="passport.html#stampWall">章墙<small>14 上线</small></a>
+          <a href="passport.html#badgeBox">成就徽章</a>
+          <a href="passport.html#recList">盖印记录</a>
+        </div>
+      </div>
+
+      <a href="index.html#atlas" data-nav="atlas">章面图鉴</a>
+
+      <div class="nav-item">
+        <a class="nav-top" href="join.html" data-nav="join" aria-haspopup="true" aria-expanded="false">须知 · 入驻<i class="caret" aria-hidden="true"></i></a>
+        <div class="nav-drop">
+          <a href="join.html#rules">集章须知<small>规则</small></a>
+          <a href="join.html#applyForm">商家入驻<small>扫码/定位</small></a>
+          <a href="join.html#wallTitle">留言墙</a>
+          <a href="routes.html#faq">常见问答</a>
+        </div>
+      </div>
+    </nav>
+<button class="hd-search" id="hdSearch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="csSearch" aria-label="站内搜索（按斜杠键）">
+        <svg class="hs-ico" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.7 12.7 17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="hs-txt">搜索</span>
+        <kbd class="hs-key">/</kbd>
+      </button>
+    <div class="hd-act">
+      <a class="theme-btn user-btn" id="userBtn" href="login.html">登录</a>
+      <button class="theme-btn sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="开关页面音效" title="开关页面音效">静</button>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换朝暮主题" title="切换朝暮主题"><span id="themeTxt">朝</span></button>
+      <button class="burger" id="burger" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================================================================
+       本页主体：home
+       ================================================================ -->
+  <section class="view is-active" id="view-home" data-view="home" aria-labelledby="homeTitle">
+
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span>长沙城市集章打卡网站 · 首期动线</p>
+        <h1 class="hero-title" id="homeTitle"><span>星城</span><span>暮朝</span><span>集印</span></h1>
+        <p class="hero-sub">把「路过长沙」变成「住一晚长沙」</p>
+        <p class="hero-lead">
+          一枚章、一本册、一条必须过夜才能走完的线。<b>夜章 22 点后开门，早章次日 7 点开门，跨江章过了江才解锁</b>。
+          当天往返只能拿到半套，想集齐，就只能在长沙住一晚。
+        </p>
+        <div class="hero-act">
+          <a class="btn btn-seal" href="spots.html">开始集章 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="routes.html">看三条动线</a>
+        </div>
+        <ul class="hero-meta">
+          <li><b>14</b><span>已上线点位</span></li>
+          <li><b>3</b><span>条集章动线</span></li>
+          <li><b>2</b><span>个限时时段</span></li>
+          <li><b>30</b><span>枚规划章面</span></li>
+        </ul>
+      </div>
+
+      <figure class="hero-art" data-art="photo">
+        <div class="hero-frame" data-cursor="转一转">
+          <!-- 画心双档：实景照片 / 内联 SVG 水墨。点右下那枚印章切换，选择记在 localStorage -->
+          <img class="hero-img" src="assets/hero/jiangge.webp" width="760" height="830" decoding="async"
+               alt="暮色里的杜甫江阁：三层楼阁亮着暖黄灯，江面映出倒影，岸下车流拉成光带">
+          <div class="hero-ink" aria-hidden="true">
+            <svg viewBox="0 0 640 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="水墨意象：岳麓山前的湘江与落日，山上一座三层塔，江面一叶小舟">
+            <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f8f2e5"/>
+            <stop offset=".58" stop-color="#efe4cf"/>
+            <stop offset="1" stop-color="#e3d4ba"/>
+            </linearGradient>
+            <radialGradient id="sunGlow">
+            <stop offset="0" stop-color="#c0432f" stop-opacity=".5"/>
+            <stop offset=".55" stop-color="#c0432f" stop-opacity=".16"/>
+            <stop offset="1" stop-color="#c0432f" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8b988f"/>
+            <stop offset="1" stop-color="#8b988f" stop-opacity=".12"/>
+            </linearGradient>
+            <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5d6c66"/>
+            <stop offset="1" stop-color="#5d6c66" stop-opacity=".32"/>
+            </linearGradient>
+            <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a4744"/>
+            <stop offset="1" stop-color="#2c3735" stop-opacity=".72"/>
+            </linearGradient>
+            <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#cfd9d4"/>
+            <stop offset="1" stop-color="#bac7c2"/>
+            </linearGradient>
+            <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="1.4"/>
+            </filter>
+            </defs>
+
+            <rect width="640" height="700" fill="url(#sky)"/>
+            <circle cx="424" cy="170" r="164" fill="url(#sunGlow)"/>
+            <circle cx="424" cy="170" r="56" fill="#b0342a" opacity=".88" filter="url(#soft)"/>
+
+            <!-- 飞鸟 -->
+            <g stroke="#3a4744" stroke-opacity=".32" stroke-width="1.6" fill="none" stroke-linecap="round">
+            <path d="M286 252 q6 -6 12 0 q6 -6 12 0"/>
+            <path d="M320 232 q5 -5 10 0 q5 -5 10 0"/>
+            <path d="M262 228 q4 -4 8 0 q4 -4 8 0"/>
+            </g>
+
+            <!-- 远山 -->
+            <path d="M0 392 C58 384 92 342 136 336 C180 330 204 368 246 374 C288 380 310 328 352 320 C394 312 418 362 458 370 C498 378 522 334 562 328 C598 322 620 368 640 376 L640 472 L0 472 Z" fill="url(#hillFar)" opacity=".78"/>
+            <!-- 中景山 -->
+            <path d="M0 448 C50 442 86 404 132 402 C178 400 202 440 248 444 C294 448 316 406 362 404 C408 402 428 442 474 448 C520 454 542 412 588 412 C614 412 630 436 640 442 L640 504 L0 504 Z" fill="url(#hillMid)" opacity=".9"/>
+            <!-- 近山 -->
+            <path d="M0 486 C62 470 104 452 168 452 C232 452 258 480 320 484 C382 488 412 454 474 452 C536 450 574 476 640 480 L640 522 L0 522 Z" fill="url(#hillNear)"/>
+
+            <!-- 山上的三层塔 -->
+            <g fill="#1f2a28" opacity=".88" transform="translate(106,368)">
+            <path d="M-8 102 h54 v4 h-54z"/>
+            <rect x="15" y="64" width="8" height="38"/>
+            <path d="M-10 66 l24 -17 l24 17 z"/>
+            <path d="M-6 49 l20 -16 l20 16 z"/>
+            <path d="M-2 32 l16 -14 l16 14 z"/>
+            <rect x="11" y="6" width="2" height="14"/>
+            <rect x="8" y="80" width="22" height="3" opacity=".55"/>
+            </g>
+
+            <!-- 江面 -->
+            <path d="M0 504 H640 V700 H0 Z" fill="url(#river)"/>
+            <path d="M0 504 H640" stroke="#8b9a94" stroke-opacity=".55"/>
+
+            <!-- 水波 -->
+            <g stroke="#f8f3e7" stroke-opacity=".8" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M40 542 q28 -9 56 0 t56 0"/>
+            <path d="M304 568 q30 -10 60 0 t60 0" stroke-opacity=".45"/>
+            <path d="M96 608 q32 -11 64 0 t64 0" stroke-opacity=".6"/>
+            <path d="M340 644 q36 -12 72 0" stroke-opacity=".35"/>
+            </g>
+
+            <!-- 落日倒影 -->
+            <g stroke="#b0342a" stroke-opacity=".2" stroke-width="4" stroke-linecap="round">
+            <path d="M402 520 h46"/>
+            <path d="M394 546 h62"/>
+            <path d="M410 572 h32"/>
+            </g>
+
+            <!-- 江上小舟 -->
+            <g fill="#2c3735" opacity=".82">
+            <path d="M236 588 q36 15 72 0 q-36 9 -72 0 z"/>
+            <path d="M271 568 v20 h1.8 v-20z"/>
+            <path d="M272 569 l17 13 h-17z" opacity=".72"/>
+            </g>
+
+            <!-- 印泥肌理 -->
+            <rect width="640" height="700" fill="none" stroke="#1d1b18" stroke-opacity=".07"/>
+            </svg>
+          </div>
+          <span class="hero-wash" aria-hidden="true"></span>
+          <span class="hero-vert" aria-hidden="true">湘江东岸 · 亥时</span>
+        </div>
+        <button class="hero-seal" type="button" id="heroSeal" aria-pressed="false"
+                aria-label="切换首屏画心：水墨 / 实景" title="点一下，水墨 / 实景 换一张">星城暮朝</button>
+        <figcaption id="heroCap">杜甫江阁 · 21:00 的江风 · 实景照片</figcaption>
+      </figure>
+    </div>
+
+    <!-- 数据条 -->
+    <section class="strip-wrap" aria-labelledby="whoTitle">
+      <div class="strip-hd">
+        <h2 class="strip-title" id="whoTitle">这站是给谁的</h2>
+        <div class="strip-switch" role="tablist" aria-label="切换游客口径与商家口径">
+          <button class="strip-tab is-on" type="button" role="tab" id="tabUser" aria-selected="true" aria-controls="panelUser">给游客</button>
+          <button class="strip-tab" type="button" role="tab" id="tabMerchant" aria-selected="false" aria-controls="panelMerchant" tabindex="-1">给商家</button>
+        </div>
+      </div>
+
+      <div class="strip-panel" id="panelUser" role="tabpanel" aria-labelledby="tabUser">
+        <div class="strip-item"><b>0<small>元</small></b><span>全程免费，含册子与盖章</span></div>
+        <div class="strip-item"><b>5000<small>册</small></b><span>首期免费发放，领完为止</span></div>
+        <div class="strip-item"><b>48<small>小时</small></b><span>一条线的建议停留，得先订一晚</span></div>
+        <div class="strip-item"><b>14<small>枚</small></b><span>首期可盖，集满换册封章</span></div>
+      </div>
+
+      <div class="strip-panel" id="panelMerchant" role="tabpanel" aria-labelledby="tabMerchant" hidden>
+        <div class="strip-item"><b>按核销<small>计费</small></b><span>核销一次算一次，没核销不计费</span></div>
+        <div class="strip-item"><b>2<small>种</small></b><span>核销方式，扫码或定位二选一</span></div>
+        <div class="strip-item"><b>1<small>枚 / 账号 / 时段</small></b><span>防代盖防刷章，柜台不用盯着</span></div>
+        <div class="strip-item"><b>14<small>个</small></b><span>首期点位，共用一本册的动线</span></div>
+      </div>
+
+      <p class="strip-note" id="stripNote">口径：本站规则 —— 游客零付费，册子与盖章都不收钱；48 小时是建议停留，不强制。</p>
+    </section>
+
+    <!-- 跑马灯：把规则做成一条持续移动的纹理 -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>夜章 22:00 开盖</span><span>早章 07:00 开盖</span><span>跨江才解锁</span><span>游客零付费</span><span>30 枚章面</span><span>一条必须过夜的线</span>
+        <span>夜章 22:00 开盖</span><span>早章 07:00 开盖</span><span>跨江才解锁</span><span>游客零付费</span><span>30 枚章面</span><span>一条必须过夜的线</span>
+      </div>
+    </div>
+
+    <!-- 机制 -->
+    <section class="sec" aria-labelledby="mechTitle">
+      <header class="sec-hd">
+        <p class="sec-no">壹</p>
+        <div>
+          <h2 id="mechTitle">把「过夜」写进规则，而不是写进文案</h2>
+          <p class="sec-desc">集章的成本极低、门槛极低，却天然要求「跑动」和「再来一次」。我们用三枚章，把行程自然地推到第二天。</p>
+        </div>
+      </header>
+      <div class="mech">
+        <article class="mech-card" data-time="22:00">
+          <p class="mech-tag">NIGHT · 夜章</p>
+          <h3>22 点之后才开的那一枚</h3>
+          <p>湘江风光带、杜甫江阁与岳麓山观景台，22 点后开放。盖完刚好接上夜宵时段，把「看完夜景就回酒店」变成「看完夜景还要再走一段」。</p>
+          <div class="mech-list"><span>杜甫江阁</span><span>岳麓山观景台</span><span>22:00–01:00</span></div>
+        </article>
+        <article class="mech-card" data-time="07:00">
+          <p class="mech-tag">MORNING · 早章</p>
+          <h3>第二天早上 7 点的那一枚</h3>
+          <p>本地米粉街、老巷与早市，7 点至 9 点开放。对已经住下的游客是顺路的早餐，对当天往返的游客则是不可能完成的任务。</p>
+          <div class="mech-list"><span>湖南米粉街</span><span>白沙古井</span><span>07:00–09:00</span></div>
+        </article>
+        <article class="mech-card" data-time="跨江">
+          <p class="mech-tag">CROSS · 跨江章</p>
+          <h3>集满河东册，才解锁河西</h3>
+          <p>河东烟火册集满后，河西册的第一枚章才会亮起。物理上要求至少完成一次跨江，而跨江的时间成本会把行程自然推到第二天。</p>
+          <div class="mech-list"><span>河东册 5 枚</span><span>跨江解锁</span><span>河西册 3 枚</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 滚动叙事：一天四个时刻 -->
+    <section class="story" id="story" aria-labelledby="storyTitle">
+      <div class="story-sticky" id="storySticky">
+        <!-- 四幕背景实景：滚到晨 / 昼 / 昏 / 夜，换一张长沙同一天不同时刻的照片 -->
+        <div class="story-bg" aria-hidden="true">
+          <img class="story-bg-img" src="assets/scene/morning.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+          <img class="story-bg-img" src="assets/scene/noon.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+          <img class="story-bg-img" src="assets/scene/dusk.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+          <img class="story-bg-img" src="assets/scene/night.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+        </div>
+        <p class="story-credit" id="storyCredit" aria-hidden="true">实景 · 白沙古井 · 05:00</p>
+        <div class="story-in">
+          <div class="story-visual" aria-hidden="true">
+            <div class="story-arc"></div>
+            <span class="story-glyph" id="storyGlyph">晨</span>
+            <div class="story-orb" id="storyOrb"></div>
+            <span class="seal seal-lg story-seal"><i id="storySealChar">晨</i></span>
+          </div>
+          <p class="story-hint" aria-hidden="true">向下滚动 · 一天四幕</p>
+          <div class="story-text">
+            <p class="eyebrow"><span></span>一天 · 四个时刻</p>
+            <h2 id="storyTitle">五点的长沙，雾还没散</h2>
+            <p class="story-desc" id="storyDesc">白沙井边已经排起打水的队，粉馆的蒸笼刚上汽。这一段只对住下来的人开放。</p>
+            <div class="story-steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 极简留白 -->
+    <section class="breathe" aria-label="一句话">
+      <p class="breathe-line">凌晨三点，<span class="glitch" data-text="长沙还醒着">长沙还醒着</span></p>
+      <p class="breathe-sub">—— 而你已经睡下，明早七点，还有四枚章在等你</p>
+    </section>
+
+    <!-- 动线轮播 -->
+    <section class="sec" aria-labelledby="lineTitle">
+      <header class="sec-hd">
+        <p class="sec-no">贰</p>
+        <div>
+          <h2 id="lineTitle">三条动线，必须过夜才走得完</h2>
+          <p class="sec-desc">首期只做一条主线、两个时段、三十个点位中的十四个上线点位，目标不是覆盖全城，而是验证「集章能否改变行程长度」。</p>
+        </div>
+      </header>
+
+      <div class="carousel" id="carousel" role="region" aria-roledescription="轮播" aria-label="三条集章动线">
+        <div class="car-track" id="carTrack">
+
+          <article class="slide" role="group" aria-roledescription="幻灯片" aria-label="第 1 张，共 3 张">
+            <div>
+              <p class="slide-tag">LINE 01 · 河东烟火册</p>
+              <h3>从城市客厅走到江边夜色</h3>
+              <p>五一广场出发，穿太平老街、潮宗街、白果园，最后落在杜甫江阁。五枚章盖完，夜色刚好上来。</p>
+              <div class="slide-meta">
+                <div><b>5</b><span>点位</span></div>
+                <div><b>4.5h</b><span>步行时长</span></div>
+                <div><b>22:00</b><span>终点夜章</span></div>
+              </div>
+              <a class="slide-link" href="routes.html?tab=hedong" data-jump-tab="hedong">看详细动线 <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="slide-chain">
+              <div class="chain-row"><span class="chain-idx">1</span><b>五一广场</b><em>19:00 霓虹初上</em></div>
+              <div class="chain-row"><span class="chain-idx">2</span><b>太平老街</b><em>17:00 放学铃</em></div>
+              <div class="chain-row"><span class="chain-idx">3</span><b>坡子街 · 火宫殿</b><em>18:00 臭豆腐油锅</em></div>
+              <div class="chain-row"><span class="chain-idx">4</span><b>白果园</b><em>13:00 午睡的猫</em></div>
+              <div class="chain-row"><span class="chain-idx">5</span><b>杜甫江阁</b><em>21:00 江边散步</em></div>
+            </div>
+          </article>
+
+          <article class="slide" role="group" aria-roledescription="幻灯片" aria-label="第 2 张，共 3 张">
+            <div>
+              <p class="slide-tag">LINE 02 · 河西山水册</p>
+              <h3>过了江，才配拥有这一册</h3>
+              <p>橘子洲头、岳麓书院、岳麓山观景台。跨江章在河东册集满后解锁，凌晨的观景台能看到整座城的灯火。</p>
+              <div class="slide-meta">
+                <div><b>3</b><span>点位</span></div>
+                <div><b>5h</b><span>步行时长</span></div>
+                <div><b>00:00</b><span>跨年钟声</span></div>
+              </div>
+              <a class="slide-link" href="routes.html?tab=hexi" data-jump-tab="hexi">看详细动线 <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="slide-chain">
+              <div class="chain-row"><span class="chain-idx">1</span><b>橘子洲头</b><em>16:00 下班的湘江</em></div>
+              <div class="chain-row"><span class="chain-idx">2</span><b>岳麓书院</b><em>12:00 正午日晷</em></div>
+              <div class="chain-row"><span class="chain-idx">3</span><b>岳麓山观景台</b><em>00:00 跨年钟声</em></div>
+              <div class="chain-row"><span class="chain-idx">✦</span><b>跨江解锁</b><em>需集满河东册</em></div>
+            </div>
+          </article>
+
+          <article class="slide" role="group" aria-roledescription="幻灯片" aria-label="第 3 张，共 3 张">
+            <div>
+              <p class="slide-tag">LINE 03 · 晨光册</p>
+              <h3>只对住下来的人开放的清晨</h3>
+              <p>次日 7 点到 9 点，白沙古井、米粉街、西园北里与开福寺。四枚章，是住下的人才吃得上的一顿早餐。</p>
+              <div class="slide-meta">
+                <div><b>4</b><span>点位</span></div>
+                <div><b>2h</b><span>步行时长</span></div>
+                <div><b>07:00</b><span>准时开盖</span></div>
+              </div>
+              <a class="slide-link" href="routes.html?tab=morning" data-jump-tab="morning">看详细动线 <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="slide-chain">
+              <div class="chain-row"><span class="chain-idx">1</span><b>白沙古井</b><em>05:00 湘江雾</em></div>
+              <div class="chain-row"><span class="chain-idx">2</span><b>湖南米粉街</b><em>06:00 米粉出锅</em></div>
+              <div class="chain-row"><span class="chain-idx">3</span><b>西园北里</b><em>07:00 老巷开门</em></div>
+              <div class="chain-row"><span class="chain-idx">4</span><b>开福寺</b><em>06:00 晨练太极</em></div>
+            </div>
+          </article>
+
+        </div>
+        <button class="car-nav car-prev" id="carPrev" type="button" aria-label="上一张">‹</button>
+        <button class="car-nav car-next" id="carNext" type="button" aria-label="下一张">›</button>
+        <div class="car-dots" id="carDots" role="tablist" aria-label="幻灯片切换"></div>
+      </div>
+    </section>
+
+    <!-- 现场：实景照片横向卷轴（照片与章面同框） -->
+    <section class="ribbon" aria-labelledby="ribbonTitle">
+      <header class="ribbon-hd">
+        <div>
+          <p class="eyebrow" style="margin-bottom:10px"><span></span>SCENE · 现场</p>
+          <h2 id="ribbonTitle">这些地方我们真去过，照片没修过脸</h2>
+        </div>
+        <p>十二张现场照对应十二枚章。鼠标扫过去会停下来——照片里排队的人、打盹的猫、没散尽的雾，都是集章时你会撞见的东西。</p>
+      </header>
+      <div class="rb-track" id="rbTrack">
+        <figure class="rb-item">
+          <img src="assets/spots/wuyi.webp" alt="五一广场 实景" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>五一广场</b><span>19:00 霓虹初上</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/wuyi.webp" alt="五一广场 章面" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item">
+          <img src="assets/spots/taiping.webp" alt="太平老街 实景" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>太平老街</b><span>17:00 放学铃</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/taiping.webp" alt="太平老街 章面" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item">
+          <img src="assets/spots/pozi.webp" alt="坡子街 火宫殿 实景" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>坡子街 · 火宫殿</b><span>18:00 臭豆腐油锅</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/pozi.webp" alt="坡子街 章面" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item">
+          <img src="assets/spots/jiangge.webp" alt="杜甫江阁 实景" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>杜甫江阁</b><span>21:00 江边散步</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/jiangge.webp" alt="杜甫江阁 章面" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item">
+          <img src="assets/spots/hualongchi.webp" alt="化龙池 实景" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>化龙池</b><span>夜里的麻石巷</span></figcaption>
+        </figure>
+        <figure class="rb-item">
+          <img src="assets/spots/tianxinge.webp" alt="天心阁 实景" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>天心阁</b><span>城墙上的黄昏</span></figcaption>
+        </figure>
+        <figure class="rb-item">
+          <img src="assets/spots/shuyuan.webp" alt="岳麓书院 实景" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>岳麓书院</b><span>12:00 正午日晷</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/shuyuan.webp" alt="岳麓书院 章面" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item">
+          <img src="assets/spots/juzizhou.webp" alt="橘子洲头 实景" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>橘子洲头</b><span>16:00 下班的湘江</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/juzizhou.webp" alt="橘子洲头 章面" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item">
+          <img src="assets/spots/baisha.webp" alt="白沙古井 实景" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>白沙古井</b><span>05:00 湘江雾</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/baisha.webp" alt="白沙古井 章面" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item">
+          <img src="assets/spots/ganshun.webp" alt="湖南米粉街 实景" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>湖南米粉街</b><span>06:00 米粉出锅</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/ganshun.webp" alt="湖南米粉街 章面" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item">
+          <img src="assets/spots/kaifu.webp" alt="开福寺 实景" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>开福寺</b><span>06:00 晨练太极</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/kaifu.webp" alt="开福寺 章面" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item">
+          <img src="assets/spots/xiangjiang.webp" alt="湘江风光带 实景" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>湘江风光带</b><span>对岸的灯，一格一格亮</span></figcaption>
+        </figure>
+        <figure class="rb-item" aria-hidden="true">
+          <img src="assets/spots/wuyi.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>五一广场</b><span>19:00 霓虹初上</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/wuyi.webp" alt="" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item" aria-hidden="true">
+          <img src="assets/spots/taiping.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>太平老街</b><span>17:00 放学铃</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/taiping.webp" alt="" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item" aria-hidden="true">
+          <img src="assets/spots/pozi.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>坡子街 · 火宫殿</b><span>18:00 臭豆腐油锅</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/pozi.webp" alt="" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item" aria-hidden="true">
+          <img src="assets/spots/jiangge.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>杜甫江阁</b><span>21:00 江边散步</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/jiangge.webp" alt="" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item" aria-hidden="true">
+          <img src="assets/spots/hualongchi.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>化龙池</b><span>夜里的麻石巷</span></figcaption>
+        </figure>
+        <figure class="rb-item" aria-hidden="true">
+          <img src="assets/spots/tianxinge.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>天心阁</b><span>城墙上的黄昏</span></figcaption>
+        </figure>
+        <figure class="rb-item" aria-hidden="true">
+          <img src="assets/spots/shuyuan.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>岳麓书院</b><span>12:00 正午日晷</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/shuyuan.webp" alt="" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item" aria-hidden="true">
+          <img src="assets/spots/juzizhou.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>橘子洲头</b><span>16:00 下班的湘江</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/juzizhou.webp" alt="" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item" aria-hidden="true">
+          <img src="assets/spots/baisha.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>白沙古井</b><span>05:00 湘江雾</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/baisha.webp" alt="" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item" aria-hidden="true">
+          <img src="assets/spots/ganshun.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>湖南米粉街</b><span>06:00 米粉出锅</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/ganshun.webp" alt="" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item" aria-hidden="true">
+          <img src="assets/spots/kaifu.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>开福寺</b><span>06:00 晨练太极</span></figcaption>
+          <span class="rb-stamp"><img src="assets/stamps/kaifu.webp" alt="" loading="lazy" decoding="async" width="52" height="52"></span>
+        </figure>
+        <figure class="rb-item" aria-hidden="true">
+          <img src="assets/spots/xiangjiang.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
+          <figcaption class="rb-cap"><b>湘江风光带</b><span>对岸的灯，一格一格亮</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 章面 + 五硬指标 -->
+    <section class="sec" aria-labelledby="chapterTitle">
+      <header class="sec-hd">
+        <p class="sec-no">叁</p>
+        <div>
+          <h2 id="chapterTitle">一枚章，值得专程来盖</h2>
+          <p class="sec-desc">三十枚章不是三十个互不相干的图案，而是一条叙事线：《长沙时辰》。别人画「什么地方」，我们讲「什么时候」。</p>
+        </div>
+      </header>
+
+      <div class="chapter">
+        <div>
+          <div class="chapter-seals">
+            <div class="flip" data-cursor="翻章" tabindex="0" role="button" aria-label="翻开五一广场章面">
+              <div class="flip-in">
+                <div class="flip-face">
+                  <span class="stamp-box flip-stamp"><img class="stamp-img" src="assets/stamps/wuyi.webp" alt="五一广场章面"></span>
+                  <span class="flip-hint">翻到背面</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <b>十九点 · 霓虹初上</b>
+                  <span>商圈环形街廓，笔画做「未完全点亮」处理，留白处藏一枚地铁标志。</span>
+                </div>
+              </div>
+            </div>
+            <div class="flip" data-cursor="翻章" tabindex="0" role="button" aria-label="翻开橘子洲章面">
+              <div class="flip-in">
+                <div class="flip-face">
+                  <span class="stamp-box flip-stamp"><img class="stamp-img" src="assets/stamps/juzizhou.webp" alt="橘子洲章面"></span>
+                  <span class="flip-hint">翻到背面</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <b>十六点 · 下班的湘江</b>
+                  <span>斜拉索为骨架，车流用长短短线表示，洲头轮廓压在画面下缘。</span>
+                </div>
+              </div>
+            </div>
+            <div class="flip" data-cursor="翻章" tabindex="0" role="button" aria-label="翻开白果园章面">
+              <div class="flip-in">
+                <div class="flip-face">
+                  <span class="stamp-box flip-stamp"><img class="stamp-img" src="assets/stamps/wenmiao.webp" alt="白果园章面"></span>
+                  <span class="flip-hint">翻到背面</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <b>十三点 · 午睡的猫</b>
+                  <span>公馆门头里一只蜷成团的猫，砖缝用断续短线，取老麻石的粗粝感。</span>
+                </div>
+              </div>
+            </div>
+            <div class="flip" data-cursor="翻章" tabindex="0" role="button" aria-label="翻开白沙古井章面">
+              <div class="flip-in">
+                <div class="flip-face">
+                  <span class="stamp-box flip-stamp"><img class="stamp-img" src="assets/stamps/baisha.webp" alt="白沙古井章面"></span>
+                  <span class="flip-hint">翻到背面</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <b>五点 · 湘江雾</b>
+                  <span>大片留白，只勾一条渡船剪影与三两道水纹，是最「空」的一枚。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="chapter-cap">点一下章面，翻到背面看刻法</p>
+        </div>
+        <div class="rules">
+          <div class="rule">
+            <span class="rule-num">01</span>
+            <div><h4>有叙事线，不是散点</h4><p>以一天 24 小时串起长沙，盖完一本，像读完一本书。</p></div>
+          </div>
+          <div class="rule">
+            <span class="rule-num">02</span>
+            <div><h4>有专属符号体系</h4><p>统一边框形制、统一字体、统一辅助纹样，一眼认得出是同一套。</p></div>
+          </div>
+          <div class="rule">
+            <span class="rule-num">03</span>
+            <div><h4>有不可复制的在地性</h4><p>湘绣针脚、铜官窑褐彩、简牍墨迹，避开被反复使用的符号。</p></div>
+          </div>
+          <div class="rule">
+            <span class="rule-num">04</span>
+            <div><h4>有互动钩子</h4><p>套色章要盖两次、留白章自己填字、拼图章四枚拼成一张地图。</p></div>
+          </div>
+          <div class="rule">
+            <span class="rule-num">05</span>
+            <div><h4>有情绪价值</h4><p>「凌晨三点，长沙还在醒着」——能戳中情绪，才值得晒。</p></div>
+          </div>
+          <div class="rule">
+            <span class="rule-num">06</span>
+            <div><h4>有通关仪式</h4><p>集满一册盖册封章，集满三册盖终章「时辰轮盘」，可穿绳带走。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+      <!-- 30 枚章面图鉴 -->
+      <section class="stamp-gallery" aria-labelledby="galleryTitle">
+        <div class="sg-hd">
+          <b id="galleryTitle">《长沙时辰》三十枚章面</b>
+          <span>单色线稿 · 回纹边框 · 一枚一个时辰 · 图为线下实物章样</span>
+        </div>
+        <ul class="sg-grid" id="atlas">
+            <li><span class="stamp-thumb"><img src="assets/stamps/guangjing.webp" loading="lazy" decoding="async" alt="岳麓山观景台 章面"></span><span>岳麓山观景台</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/shuyuan.webp" loading="lazy" decoding="async" alt="岳麓书院 章面"></span><span>岳麓书院</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/hunan-u.webp" loading="lazy" decoding="async" alt="湖南大学 章面"></span><span>湖南大学</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/houhu.webp" loading="lazy" decoding="async" alt="后湖国际艺术园 章面"></span><span>后湖国际艺术园</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/xiezilong.webp" loading="lazy" decoding="async" alt="谢子龙影像艺术馆 章面"></span><span>谢子龙影像艺术馆</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/lizijian.webp" loading="lazy" decoding="async" alt="李自健美术馆 章面"></span><span>李自健美术馆</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/yanghu.webp" loading="lazy" decoding="async" alt="洋湖湿地公园 章面"></span><span>洋湖湿地公园</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/meixihu.webp" loading="lazy" decoding="async" alt="梅溪湖国际文化艺术中心 章面"></span><span>梅溪湖国际文化艺术中心</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/yuren.webp" loading="lazy" decoding="async" alt="渔人码头 章面"></span><span>渔人码头</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/juzizhou.webp" loading="lazy" decoding="async" alt="橘子洲 章面"></span><span>橘子洲</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/binjiang.webp" loading="lazy" decoding="async" alt="长沙滨江文化园 章面"></span><span>长沙滨江文化园</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/xiangjiang.webp" loading="lazy" decoding="async" alt="湘江风光带 章面"></span><span>湘江风光带</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/jiangge.webp" loading="lazy" decoding="async" alt="杜甫江阁 章面"></span><span>杜甫江阁</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/wuyi.webp" loading="lazy" decoding="async" alt="五一广场 章面"></span><span>五一广场</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/ifs.webp" loading="lazy" decoding="async" alt="长沙IFS国金中心 章面"></span><span>长沙IFS国金中心</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/huangxing.webp" loading="lazy" decoding="async" alt="黄兴路步行街 章面"></span><span>黄兴路步行街</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/pozi.webp" loading="lazy" decoding="async" alt="坡子街 章面"></span><span>坡子街</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/taiping.webp" loading="lazy" decoding="async" alt="太平老街 章面"></span><span>太平老街</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/wenheyou.webp" loading="lazy" decoding="async" alt="超级文和友 章面"></span><span>超级文和友</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/jiefangxi.webp" loading="lazy" decoding="async" alt="解放西路 章面"></span><span>解放西路</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/hualongchi.webp" loading="lazy" decoding="async" alt="化龙池 章面"></span><span>化龙池</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/wenmiao.webp" loading="lazy" decoding="async" alt="白果园 章面"></span><span>白果园</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/xiangxiu.webp" loading="lazy" decoding="async" alt="潮宗街 章面"></span><span>潮宗街</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/tianxinge.webp" loading="lazy" decoding="async" alt="天心阁 章面"></span><span>天心阁</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/baisha.webp" loading="lazy" decoding="async" alt="白沙古井 章面"></span><span>白沙古井</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/museum.webp" loading="lazy" decoding="async" alt="湖南省博物馆 章面"></span><span>湖南省博物馆</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/lieshi.webp" loading="lazy" decoding="async" alt="烈士公园 章面"></span><span>烈士公园</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/kaifu.webp" loading="lazy" decoding="async" alt="开福寺 章面"></span><span>开福寺</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/ganshun.webp" loading="lazy" decoding="async" alt="湖南米粉街 章面"></span><span>湖南米粉街</span></li>
+            <li><span class="stamp-thumb"><img src="assets/stamps/chaguan.webp" loading="lazy" decoding="async" alt="西园北里 章面"></span><span>西园北里</span></li>
+        </ul>
+      </section>
+
+    <!-- CTA -->
+    <section class="cta-band" aria-labelledby="ctaTitle">
+      <div>
+        <h2 id="ctaTitle">先领册子，再决定住哪一晚</h2>
+        <p>集章与册子全部免费；盖章记录存在你自己的浏览器里，随时可查、可清空。</p>
+      </div>
+      <a class="btn btn-seal" href="passport.html">打开我的集章册 <span aria-hidden="true">→</span></a>
+    </section>
+  </section>
+
+</main>
+
+<footer class="ft">
+  <div class="ft-in">
+    <div>
+      <div class="ft-brand">
+        <span class="brand-seal" aria-hidden="true" style="width:34px;height:34px;font-size:16px">集</span>
+        <b>星城暮朝集印</b>
+      </div>
+      <p>长沙城市集章打卡网站 · 首期一条主线、两个时段、十四个上线点位。<br>把「路过长沙」变成「住一晚长沙」。</p>
+    </div>
+    <div>
+      <h4>三条动线</h4>
+      <p><a href="routes.html?tab=hedong" data-jump-tab="hedong">河东烟火册</a><br>
+         <a href="routes.html?tab=hexi" data-jump-tab="hexi">河西山水册</a><br>
+         <a href="routes.html?tab=morning" data-jump-tab="morning">晨光册</a></p>
+    </div>
+    <div>
+      <h4>参与</h4>
+      <p><a href="spots.html">打卡点位</a><br>
+         <a href="passport.html">我的集章册</a><br>
+         <a href="join.html">商家入驻</a></p>
+    </div>
+    <div>
+      <h4>说明</h4>
+      <p>章面《长沙时辰》共规划 30 枚<br>
+         游客零付费 · 商家按核销结算<br>
+         记录仅存本机浏览器<br>
+         <span style="color:var(--seal)">彩蛋：连点左上角印章 5 次</span></p>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>课程作品 · Web 前端开发技术实验 · 2025 级软件工程</span>
+    <span>纯 HTML / CSS / 原生 JavaScript · 无框架、无外部图片</span>
+  </div>
+
+<!-- 详情弹窗 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭详情">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- 提示条 -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 隐藏彩蛋：连点左上角印章 5 次触发 -->
+<div class="easter" id="easter" role="dialog" aria-modal="true" aria-labelledby="easterLabel" hidden>
+  <div>
+    <div class="easter-seal">星城不夜</div>
+    <div class="easter-txt">
+      <b id="easterLabel">HIDDEN STAMP · 隐藏章</b>
+      <span>凌晨三点的那一枚，只在连点印章五次后出现</span>
+      <br>
+      <button class="easter-close" type="button" id="easterClose">收下这枚章</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/done.js"></script>
+<script src="js/creative.js"></script>
+<!-- 站内搜索：顶栏那枚「搜索」按钮打开的搜索栏 -->
+<div class="cs-search" id="csSearch" hidden>
+  <div class="css-scrim" data-cs-close></div>
+  <div class="css-card" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="css-bar">
+      <svg class="css-ico" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.7 12.7 17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <input id="csSearchInput" type="search" placeholder="搜点位、章面、街区，或一个页面……" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="csSearchList" aria-autocomplete="list" aria-label="站内搜索">
+      <button class="css-esc" type="button" data-cs-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="css-list" id="csSearchList" role="listbox" aria-label="搜索结果"></div>
+    <div class="css-foot">
+      <span id="csSearchHint">30 枚章 · 6 个页面</span>
+      <span class="css-keys"><b>↑↓</b> 选 <b>↵</b> 开 <b>Esc</b> 关</span>
+    </div>
+  </div>
+</div>
+
+<script src="js/search.js"></script>
+</body>
+</html>

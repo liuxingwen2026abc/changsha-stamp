@@ -1,0 +1,28 @@
+{
+  "name": "changsha-stamp-trail",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "星城暮朝集印 · 长沙城市集章打卡网站 —— Web 前端开发技术实验作品（刘星文 / 宋晓东 / 付进）",
+  "keywords": ["changsheng", "stamp-trail", "vanilla-js", "static-site", "web-frontend"],
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "check:render": "node scripts/check-render.mjs",
+    "verify": "node scripts/check.mjs && node scripts/check-render.mjs",
+    "clean": "node -e \"import('node:fs').then(fs=>fs.rmSync('dist',{recursive:true,force:true}))\"",
+    "history": "node scripts/git-history.mjs --dry-run"
+  },
+  "browserslist": [
+    "Chrome >= 100",
+    "Edge >= 100",
+    "Safari >= 15",
+    "iOS >= 15"
+  ]
+}

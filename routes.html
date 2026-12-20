@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>集章动线 · 星城暮朝集印</title>
+<meta name="description" content="星城暮朝集印：一枚章、一本册、一条必须过夜才能走完的长沙集章动线。夜章 22 点后开放，早章次日 7 点开放，跨江章过江才解锁。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/gate.js"></script>
+<script src="js/theme.js"></script>
+</head>
+<body data-page="routes">
+<a class="skip" href="#main">跳到主要内容</a>
+
+<!-- 阅读进度条 -->
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- 自定义光标 -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <span class="c-ptr">
+      <svg class="c-arrow" viewBox="0 0 24 32" width="22" height="30" aria-hidden="true" focusable="false">
+        <path class="c-seep" d="M2.4 2.6C2.1 9.4 2.1 16.6 2.6 23.2L8.4 17.5 11.6 26.2C11.8 26.9 12.6 27.2 13.2 26.9L15.6 25.9C16.2 25.6 16.4 24.9 16.1 24.3L13.4 16.9 20.2 15.8C20.9 15.7 21.2 14.9 20.7 14.4Z"/>
+        <path class="c-ink" d="M2.4 2.6C2.1 9.4 2.1 16.6 2.6 23.2L8.4 17.5 11.6 26.2C11.8 26.9 12.6 27.2 13.2 26.9L15.6 25.9C16.2 25.6 16.4 24.9 16.1 24.3L13.4 16.9 20.2 15.8C20.9 15.7 21.2 14.9 20.7 14.4Z"/>
+      </svg>
+      <span class="c-label"></span>
+    </span>
+</div>
+
+<header class="hd">
+  <div class="hd-in">
+    <a class="brand" href="index.html" aria-label="星城暮朝集印 首页">
+      <span class="brand-seal" aria-hidden="true">集</span>
+      <span class="brand-txt">
+        <b>星城暮朝集印</b>
+        <em>CHANGSHA STAMP TRAIL</em>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="index.html" data-nav="home">首页</a>
+
+      <div class="nav-item">
+        <a class="nav-top" href="spots.html" data-nav="spots" aria-haspopup="true" aria-expanded="false">打卡点位<i class="caret" aria-hidden="true"></i></a>
+        <div class="nav-drop">
+          <a href="spots.html">全部点位<small>14 枚</small></a>
+          <a href="spots.html#hedong">河东 · 烟火册<small>7</small></a>
+          <a href="spots.html#hexi">河西 · 山水册<small>3</small></a>
+          <a href="spots.html#morning">晨光 · 早章册<small>4</small></a>
+          <a href="spots.html#night">只看夜章<small>2</small></a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a class="nav-top" href="routes.html" data-nav="routes" aria-current="page" aria-haspopup="true" aria-expanded="false">集章动线<i class="caret" aria-hidden="true"></i></a>
+        <div class="nav-drop">
+          <a href="routes.html">三条动线<small>总览</small></a>
+          <a href="routes.html#rs-hedong">河东烟火册<small>4.5h</small></a>
+          <a href="routes.html#rs-hexi">河西山水册<small>5h</small></a>
+          <a href="routes.html#rs-morning">晨光册<small>2h</small></a>
+          <a href="routes.html#faq">规则问答<small>6 问</small></a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a class="nav-top" href="passport.html" data-nav="passport" aria-haspopup="true" aria-expanded="false">我的集章册<i class="caret" aria-hidden="true"></i></a>
+        <div class="nav-drop">
+          <a href="passport.html">整册进度<small>/ 30</small></a>
+          <a href="passport.html#stampWall">章墙<small>14 上线</small></a>
+          <a href="passport.html#badgeBox">成就徽章</a>
+          <a href="passport.html#recList">盖印记录</a>
+        </div>
+      </div>
+
+      <a href="index.html#atlas" data-nav="atlas">章面图鉴</a>
+
+      <div class="nav-item">
+        <a class="nav-top" href="join.html" data-nav="join" aria-haspopup="true" aria-expanded="false">须知 · 入驻<i class="caret" aria-hidden="true"></i></a>
+        <div class="nav-drop">
+          <a href="join.html#rules">集章须知<small>规则</small></a>
+          <a href="join.html#applyForm">商家入驻<small>扫码/定位</small></a>
+          <a href="join.html#wallTitle">留言墙</a>
+          <a href="routes.html#faq">常见问答</a>
+        </div>
+      </div>
+    </nav>
+<button class="hd-search" id="hdSearch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="csSearch" aria-label="站内搜索（按斜杠键）">
+        <svg class="hs-ico" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.7 12.7 17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="hs-txt">搜索</span>
+        <kbd class="hs-key">/</kbd>
+      </button>
+    <div class="hd-act">
+      <a class="theme-btn user-btn" id="userBtn" href="login.html">登录</a>
+      <button class="theme-btn sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="开关页面音效" title="开关页面音效">静</button>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换朝暮主题" title="切换朝暮主题"><span id="themeTxt">朝</span></button>
+      <button class="burger" id="burger" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================================================================
+       本页主体：routes
+       ================================================================ -->
+  <section class="view is-active" id="view-routes" data-view="routes" aria-labelledby="routesTitle">
+    <div class="wrap page">
+      <nav class="crumb" aria-label="面包屑导航"><a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">集章动线</span></nav>
+      <header class="page-hd">
+        <p class="eyebrow"><span></span>ROUTES · 集章动线</p>
+        <h1 id="routesTitle">怎么走、几点走、走不完怎么办</h1>
+        <p>三条动线对应三册：河东烟火册、河西山水册、晨光册。切换标签看每一段的顺序与时间成本，展开问答看规则细节。</p>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="动线切换">
+        <button class="tab is-on" role="tab" aria-selected="true" aria-controls="panel-hedong" id="tab-hedong" data-tab="hedong" type="button">河东烟火册</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-hexi" id="tab-hexi" data-tab="hexi" type="button">河西山水册</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-morning" id="tab-morning" data-tab="morning" type="button">晨光册</button>
+      </div>
+
+      <div id="routePanels"></div>
+
+      <!-- 规则问答（手风琴） -->
+      <section class="sec" style="padding-top:64px" aria-labelledby="faqTitle">
+        <header class="sec-hd">
+          <p class="sec-no">问</p>
+          <div>
+            <h2 id="faqTitle" style="font-size:clamp(22px,2.6vw,30px)">规则问答</h2>
+            <p class="sec-desc">所有规则只有一条目的：让「多住一晚」变成最省力的选择。</p>
+          </div>
+        </header>
+        <div class="acc" id="acc">
+          <div class="acc-item">
+            <button class="acc-hd" type="button" aria-expanded="false">为什么顺序是这样排的？<em>+</em></button>
+            <div class="acc-bd"><p>动线按「体力曲线 + 时段开放」排：白天先走街区与场馆，把需要排队、需要慢慢看的点位放在上午；傍晚进餐饮与夜市；入夜后再落到江边，正好接上 22 点开放的夜章。河西册放在白天到凌晨，是为了让跨江那一步必须占用一个完整时段。</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-hd" type="button" aria-expanded="false">时间成本怎么算？<em>+</em></button>
+            <div class="acc-bd"><p>按步行 + 公交的真实耗时估算，不含排队。河东册约 4.5 小时，河西册约 5 小时，晨光册约 2 小时。三册加起来接近 12 小时，一天之内走不完——这就是「必须过夜」的算术依据，而不是一句宣传语。</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-hd" type="button" aria-expanded="false">跨江章怎么解锁？<em>+</em></button>
+            <div class="acc-bd"><p>河东烟火册集满 5 枚后，河西册的第一枚（橘子洲头）自动亮起；未集满时该点位显示「跨江待解锁」。网站只记录点位与时间，不采集你的实时位置轨迹。</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-hd" type="button" aria-expanded="false">当天返程，只能拿半套怎么办？<em>+</em></button>
+            <div class="acc-bd"><p>半套也是完整记录：集章册按册页设计，集满一页就是一张完整的视觉作品。差三枚的不完整感，正是第二次到访最便宜的动机；未盖完的章在 12 个月内依然有效。</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-hd" type="button" aria-expanded="false">盖章记录存在哪里？会丢吗？<em>+</em></button>
+            <div class="acc-bd"><p>本页面的集章记录保存在你本机浏览器的 LocalStorage 里，不上传服务器。换取浏览器或清理缓存后记录会消失，正式上线版本由小程序做时间与地理双存证。</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-hd" type="button" aria-expanded="false">商家怎么加入？<em>+</em></button>
+            <div class="acc-bd"><p>在「须知 · 入驻」页提交申请，填点位地址、业态与可盖章时段。首期点位控制在 30 个以内，签约按核销次数结算，让每一笔钱都对得上到店人次。</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ft">
+  <div class="ft-in">
+    <div>
+      <div class="ft-brand">
+        <span class="brand-seal" aria-hidden="true" style="width:34px;height:34px;font-size:16px">集</span>
+        <b>星城暮朝集印</b>
+      </div>
+      <p>长沙城市集章打卡网站 · 首期一条主线、两个时段、十四个上线点位。<br>把「路过长沙」变成「住一晚长沙」。</p>
+    </div>
+    <div>
+      <h4>三条动线</h4>
+      <p><a href="routes.html?tab=hedong" data-jump-tab="hedong">河东烟火册</a><br>
+         <a href="routes.html?tab=hexi" data-jump-tab="hexi">河西山水册</a><br>
+         <a href="routes.html?tab=morning" data-jump-tab="morning">晨光册</a></p>
+    </div>
+    <div>
+      <h4>参与</h4>
+      <p><a href="spots.html">打卡点位</a><br>
+         <a href="passport.html">我的集章册</a><br>
+         <a href="join.html">商家入驻</a></p>
+    </div>
+    <div>
+      <h4>说明</h4>
+      <p>章面《长沙时辰》共规划 30 枚<br>
+         游客零付费 · 商家按核销结算<br>
+         记录仅存本机浏览器<br>
+         <span style="color:var(--seal)">彩蛋：连点左上角印章 5 次</span></p>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>课程作品 · Web 前端开发技术实验 · 2025 级软件工程</span>
+    <span>纯 HTML / CSS / 原生 JavaScript · 无框架、无外部图片</span>
+  </div>
+
+<!-- 详情弹窗 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭详情">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- 提示条 -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 隐藏彩蛋：连点左上角印章 5 次触发 -->
+<div class="easter" id="easter" role="dialog" aria-modal="true" aria-labelledby="easterLabel" hidden>
+  <div>
+    <div class="easter-seal">星城不夜</div>
+    <div class="easter-txt">
+      <b id="easterLabel">HIDDEN STAMP · 隐藏章</b>
+      <span>凌晨三点的那一枚，只在连点印章五次后出现</span>
+      <br>
+      <button class="easter-close" type="button" id="easterClose">收下这枚章</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/done.js"></script>
+<script src="js/creative.js"></script>
+<!-- 站内搜索：顶栏那枚「搜索」按钮打开的搜索栏 -->
+<div class="cs-search" id="csSearch" hidden>
+  <div class="css-scrim" data-cs-close></div>
+  <div class="css-card" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="css-bar">
+      <svg class="css-ico" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.7 12.7 17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <input id="csSearchInput" type="search" placeholder="搜点位、章面、街区，或一个页面……" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="csSearchList" aria-autocomplete="list" aria-label="站内搜索">
+      <button class="css-esc" type="button" data-cs-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="css-list" id="csSearchList" role="listbox" aria-label="搜索结果"></div>
+    <div class="css-foot">
+      <span id="csSearchHint">30 枚章 · 6 个页面</span>
+      <span class="css-keys"><b>↑↓</b> 选 <b>↵</b> 开 <b>Esc</b> 关</span>
+    </div>
+  </div>
+</div>
+
+<script src="js/search.js"></script>
+</body>
+</html>
